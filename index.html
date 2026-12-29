@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Supervisor de Recepción — Odeika Clínica · v253</title>
+<title>Supervisor de Recepción — Odeika Clínica · v254</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,sans-serif;background:#f4f3f0;color:#1a1a18;min-height:100vh;font-size:14px}
@@ -269,7 +269,7 @@ optgroup{font-weight:700;font-style:normal}
 
 <div class="hdr">
   <div>
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><h1 id="hdr-titulo">📋 Supervisor de Recepción</h1><span id="hdr-version" style="font-size:10px;font-weight:800;color:#fff;background:#0A2A2A;border-radius:10px;padding:1px 7px;vertical-align:middle" title="Versión del Supervisor">v253</span></div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><h1 id="hdr-titulo">📋 Supervisor de Recepción</h1><span id="hdr-version" style="font-size:10px;font-weight:800;color:#fff;background:#0A2A2A;border-radius:10px;padding:1px 7px;vertical-align:middle" title="Versión del Supervisor">v254</span></div>
     <p id="fecha-hoy"></p>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
@@ -2440,7 +2440,7 @@ optgroup{font-weight:700;font-style:normal}
     </div>
   </div>
 </div>
-<!-- v224: ¿Asistió? (se cobró → amarillo / no se cobró → Flamenco) -->
+<!-- v224/v254: ¿Asistió? (se cobró → amarillo / no se cobró → gris Grafito) -->
 <div class="ficha-overlay" id="dup-overlay">
   <div class="ficha-modal" style="max-width:560px">
     <div class="ficha-header" style="background:#FAEEDA">
@@ -2472,7 +2472,7 @@ optgroup{font-weight:700;font-style:normal}
           <span><strong style="font-size:13.5px">💵 Se cobró</strong><br><span style="font-size:11px;color:#6b6a65">La cita se pone <strong style="color:#B8860B">amarilla</strong></span></span></label>
         <label id="asis-op-sincobro" style="flex:1;min-width:190px;border:2px solid #e0dfd8;border-radius:9px;padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:center">
           <input type="radio" name="asis-tipo" value="sincobro" onchange="pintarAsistio()" style="width:17px;height:17px;margin:0">
-          <span><strong style="font-size:13.5px">🌸 Asistió, no se cobró</strong><br><span style="font-size:11px;color:#6b6a65">La cita se pone <strong style="color:#E67C73">Flamenco</strong></span></span></label>
+          <span><strong style="font-size:13.5px">⚪ Asistió, no se cobró</strong><br><span style="font-size:11px;color:#6b6a65">La cita se pone <strong style="color:#616161">gris (Grafito)</strong></span></span></label>
       </div>
       <div id="asis-sec-cobro" style="display:none">
         <div style="font-size:12px;font-weight:700;color:#0A2A2A;margin-bottom:4px">¿Cómo pagó? <span style="font-weight:400;color:#6b6a65">(pago combinado: marque las dos formas)</span></div>
@@ -6597,12 +6597,12 @@ function anticipoSeRespetaRC(c){
 }
 function abrirReagendar(id,quienPrev){ abrirRC(id,'reagendar',quienPrev); }
 function abrirCancelarCita(id,quienPrev){ abrirRC(id,'cancelar',quienPrev); }
-// ═══ v224: ¿ASISTIÓ? — se cobró (amarillo) / no se cobró (Flamenco) ═══
+// ═══ v224: ¿ASISTIÓ? — se cobró (amarillo) / no se cobró (gris Grafito, v254; antes Flamenco) ═══
 // Reemplaza lo que se escribía a mano en el Calendar: "CO-KAR EFE/TA" y el color.
 function _siglas(n){ return String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,3); }
 function textoAsistencia(a){
   if(!a) return '';
-  return a.tipo==='cobro'?'💵 CO-'+_siglas(a.quien)+' '+(a.formas||[]).join('/'):'🌸 ASISTIÓ SIN COBRO — AUTORIZÓ '+String(a.autorizo||'').toUpperCase()+(a.motivo?' ('+a.motivo+')':'');
+  return a.tipo==='cobro'?'💵 CO-'+_siglas(a.quien)+' '+(a.formas||[]).join('/'):'⚪ ASISTIÓ SIN COBRO — AUTORIZÓ '+String(a.autorizo||'').toUpperCase()+(a.motivo?' ('+a.motivo+')':'');
 }
 function abrirAsistio(id){
   const c=contactos.find(x=>x.id===id); if(!c) return;
@@ -6667,7 +6667,7 @@ function pintarAsistio(){
   g('asis-sec-cobro').style.display=d.tipo==='cobro'?'block':'none';
   g('asis-sec-sincobro').style.display=d.tipo==='sincobro'?'block':'none';
   g('asis-op-cobro').style.borderColor=d.tipo==='cobro'?'#E0B800':'#e0dfd8'; g('asis-op-cobro').style.background=d.tipo==='cobro'?'#FFF8DC':'';
-  g('asis-op-sincobro').style.borderColor=d.tipo==='sincobro'?'#E67C73':'#e0dfd8'; g('asis-op-sincobro').style.background=d.tipo==='sincobro'?'#FDECEA':'';
+  g('asis-op-sincobro').style.borderColor=d.tipo==='sincobro'?'#616161':'#e0dfd8'; g('asis-op-sincobro').style.background=d.tipo==='sincobro'?'#EEEEEE':'';
   // pago combinado: máximo dos formas
   const ch=[...document.querySelectorAll('input[name="asis-forma"]')];
   ch.forEach(x=>{ x.disabled=!x.checked&&d.formas.length>=2; });
@@ -6689,21 +6689,21 @@ function guardarAsistio(){
   const antes=c.asistencia;
   c.asistencia=a;
   if(!c.llego){ c.llego=true; c.llegoHora=c.llegoHora||timeStr(ahora); delete c.noLlego; }
-  c.nota=(c.nota?c.nota+' | ':'')+(a.tipo==='cobro'?'💵 '+a.hora+': asistió y se cobró ('+a.formas.join('/')+') — '+a.quien:'🌸 '+a.hora+': asistió sin cobro — autorizó '+a.autorizo+(a.motivo?' ('+a.motivo+')':''))+(antes?' [corrigió lo anterior]':'');
+  c.nota=(c.nota?c.nota+' | ':'')+(a.tipo==='cobro'?'💵 '+a.hora+': asistió y se cobró ('+a.formas.join('/')+') — '+a.quien:'⚪ '+a.hora+': asistió sin cobro — autorizó '+a.autorizo+(a.motivo?' ('+a.motivo+')':''))+(antes?' [corrigió lo anterior]':'');
   c.ultimaActualizacion=ahora;
   lineaBitacoraCal(c,'COBRO',textoAsistencia(a)+' — '+_fhBit(ahora));
   guardarStorage(); cerrarAsistio();
   try{renderLista();}catch(e){} try{renderRecepcion();}catch(e){}
   colorAsistenciaCal(c);
   try{ if(psfConRecResultados(c)) setTimeout(()=>recordatorioResultadosPSF(c),1500); }catch(e){}
-  toast(a.tipo==='cobro'?'💵 Listo — asistió y se cobró ('+a.formas.join('/')+')':'🌸 Listo — asistió sin cobro (autorizó '+a.autorizo+')');
+  toast(a.tipo==='cobro'?'💵 Listo — asistió y se cobró ('+a.formas.join('/')+')':'⚪ Listo — asistió sin cobro (autorizó '+a.autorizo+')');
 }
 function colorAsistenciaCal(c){
   if(!c||!c.asistencia||!c.gcalCreado||!puenteUrl()){ if(c&&c.asistencia&&c.gcalCreado) { c.asistencia.colorPend=true; guardarStorage(); } return; }
   const color=c.asistencia.tipo==='cobro'?'pago':'sincobro';
   llamarPuente({accion:'color',color,id:c.gcalEventId||'',cal:c.gcalCalendario||'',fecha:c.fechaCita,hora:c.horaCita||'',pat:c.apPat||'',mat:c.apMat||'',nom:c.nombre||'',cals:calendariosDeSucursal(c.sucursal||'ODEIKA').join(',')}).then(res=>{
     if(res&&res.ok){ delete c.asistencia.colorPend; delete c.asistencia.colorError; guardarStorage(); try{renderLista();}catch(e){}
-      toast('📅 En el Calendar la cita quedó '+(color==='pago'?'AMARILLA':'en FLAMENCO')); }
+      toast('📅 En el Calendar la cita quedó '+(color==='pago'?'AMARILLA':'en GRIS')); }
     else { c.asistencia.colorPend=true; c.asistencia.colorError=(res&&res.error)||'?'; guardarStorage(); try{renderLista();}catch(e){}
       toast(res&&/inv[aá]lido/.test(res.error||'')?'⚠️ Falta la versión nueva del puente del Calendar: póngale el color a mano':mensajeErrorPuente(res||{}).replace('Use "Marcar a mano".','Use 🔁 o póngale el color a mano.')); }
   });
@@ -6711,7 +6711,7 @@ function colorAsistenciaCal(c){
 function chipAsistenciaHTML(c){
   const a=c&&c.asistencia; if(!a) return '';
   const cob=a.tipo==='cobro';
-  return `<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:${cob?'#FFF3C4':'#FDE2DE'};color:${cob?'#7A5A00':'#A3423A'};margin:2px 4px 0 0">${cob?'💵 Cobrado: CO-'+_siglas(a.quien)+' '+a.formas.join('/'):'🌸 Sin cobro · autorizó '+a.autorizo}</span>`+
+  return `<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:${cob?'#FFF3C4':'#E6E6E6'};color:${cob?'#7A5A00':'#3C3C3C'};margin:2px 4px 0 0">${cob?'💵 Cobrado: CO-'+_siglas(a.quien)+' '+a.formas.join('/'):'⚪ Sin cobro · autorizó '+a.autorizo}</span>`+
     (a.colorPend?`<span style="display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:10px;background:#FAEEDA;color:#854F0B;margin:2px 4px 0 0">📅 Falta el color en el Calendar <span onclick="colorAsistenciaCal(contactos.find(x=>x.id===${c.id}))" style="text-decoration:underline;cursor:pointer">🔁</span></span>`:'');
 }
 function abrirCambioHora(id,quienPrev){
@@ -10165,7 +10165,7 @@ function filaCitaAgendada(c){
     else acc+=btn('📅 Poner en Calendar','#854F0B',`ponerEnCalendarDesdeAgenda(${c.id})`,'Crear la cita en el Google Calendar');
   }
   if(!cancel){
-    if(c.fechaCita<=hoyLocalISO()&&!c.noLlego) acc+=btn(c.asistencia?'✅ Cambiar':'✅ Asistió','#1D9E75',`abrirAsistio(${c.id})`,'Asistió: se cobró (amarillo) o no se cobró (Flamenco)');
+    if(c.fechaCita<=hoyLocalISO()&&!c.noLlego) acc+=btn(c.asistencia?'✅ Cambiar':'✅ Asistió','#1D9E75',`abrirAsistio(${c.id})`,'Asistió: se cobró (amarillo) o no se cobró (gris)');
     if((citaFirme(c)||c.esRenta)&&c.fechaCita>=hoyLocalISO()) acc+=btn('🕐 Hora','#0E7490',`abrirCambioHora(${c.id})`,'Cambiar hora o consultorio el mismo día');
     if(!c.esRenta&&c.fechaCita>=hoyLocalISO()) acc+=btn('👨‍⚕️ Médico','#0A2A2A',`abrirCambioMedico(${c.id})`,'Cambiar de médico (se corrige solo en el Calendar)');
     if(citaFirme(c)&&!c.esRenta) acc+=btn('🔄 Reagendar','#378ADD',`abrirReagendar(${c.id})`,'Cambiar de día');
@@ -12287,7 +12287,7 @@ function journeyHTML(c){
         <button class="icon-btn" style="background:#6b6a65;color:#fff" onclick="abrirFicha(${c.id})" title="Editar datos del paciente">✏️</button>
         ${esServicioUSG(c.servicio)?`<button class="icon-btn" style="background:#7C5CD6;color:#fff" onclick="abrirEditarUSG(${c.id})" title="Agregar o quitar estudios de ultrasonido">🩻</button>`:''}
         ${!c.esRenta?`<button class="icon-btn" style="background:#0A2A2A;color:#fff" onclick="abrirCambioMedico(${c.id})" title="Cambiar de médico (queda registrado quién y por qué)">👨‍⚕️</button>`:''}
-        ${(c.fechaCita&&c.fechaCita<=hoyLocalISO()&&!c.noLlego)?`<button class="icon-btn" style="background:#1D9E75;color:#fff" onclick="abrirAsistio(${c.id})" title="Asistió: se cobró (amarillo) o no se cobró (Flamenco)">${c.asistencia?'✅ Cambiar asistencia':'✅ Asistió'}</button>`:''}
+        ${(c.fechaCita&&c.fechaCita<=hoyLocalISO()&&!c.noLlego)?`<button class="icon-btn" style="background:#1D9E75;color:#fff" onclick="abrirAsistio(${c.id})" title="Asistió: se cobró (amarillo) o no se cobró (gris)">${c.asistencia?'✅ Cambiar asistencia':'✅ Asistió'}</button>`:''}
         ${(c.fechaCita&&c.fechaCita>=hoyLocalISO())?`<button class="icon-btn" style="background:#0E7490;color:#fff" onclick="abrirCambioHora(${c.id})" title="Cambiar hora o consultorio el mismo día">🕐 Hora</button>`:''}
         ${(c.fechaCita&&!c.esRenta)?`<button class="icon-btn" style="background:#378ADD;color:#fff" onclick="abrirReagendar(${c.id})" title="Reagendar: cambiar fecha y hora (aplica la regla del anticipo)">🔄 Reagendar</button>
         <button class="icon-btn purple" onclick="abrirCancelarCita(${c.id})" title="Cancelar la cita">❌ Cancelar</button>`:''}
