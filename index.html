@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
-<title>Supervisor de Recepción — Odeika Clínica · v256</title>
+<title>Supervisor de Recepción — Odeika Clínica · v257</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,sans-serif;background:#f4f3f0;color:#1a1a18;min-height:100vh;font-size:14px}
@@ -270,7 +270,7 @@ optgroup{font-weight:700;font-style:normal}
 
 <div class="hdr">
   <div>
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><h1 id="hdr-titulo">📋 Supervisor de Recepción</h1><span id="hdr-version" style="font-size:10px;font-weight:800;color:#fff;background:#0A2A2A;border-radius:10px;padding:1px 7px;vertical-align:middle" title="Versión del Supervisor">v256</span></div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><h1 id="hdr-titulo">📋 Supervisor de Recepción</h1><span id="hdr-version" style="font-size:10px;font-weight:800;color:#fff;background:#0A2A2A;border-radius:10px;padding:1px 7px;vertical-align:middle" title="Versión del Supervisor">v257</span></div>
     <p id="fecha-hoy"></p>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
@@ -2858,7 +2858,7 @@ optgroup{font-weight:700;font-style:normal}
 // ═══ CATÁLOGO DE SERVICIOS ═══
 const SERVICIOS_DEFAULT=[
   {depto:'MEDICINA GENERAL',servicios:[
-    {nombre:'Medicina general',abrev:'MG',pNVO:'230',pSUB:'180',pREV:'80'},{nombre:'Revisión / subsecuente',abrev:'REV'},
+    {nombre:'Medicina general',abrev:'MG',pNVO:'250',pSUB:'200',pREV:'100',precios2027:1},{nombre:'Revisión / subsecuente',abrev:'REV'},
     {nombre:'Consulta a domicilio',abrev:'DOM'},{nombre:'Valoración preoperatoria',abrev:'VPO'},
     {nombre:'Vacuna',abrev:'VAC'}
   ]},
@@ -2920,6 +2920,9 @@ function cargarServicios(){
       cat.forEach(d=>d.servicios.forEach(sv=>{ if(sv.nombre==='Geriatría'){ sv.pNVO='750'; sv.pSUB='650'; sv.pREV='550'; ch=true; } }));
       localStorage.setItem('odeika_precios_ger_v169','1');
     }
+    // v257 (ene 2027): nuevos precios de Medicina general — primera vez $250 · subsecuente $200 · revisión $100.
+    // La marca va DENTRO del catálogo (no en esta computadora) para que el cambio suba a la nube y llegue a todas.
+    cat.forEach(d=>d.servicios.forEach(sv=>{ if(sv.nombre==='Medicina general'&&sv.precios2027!==1){ sv.pNVO='250'; sv.pSUB='200'; sv.pREV='100'; sv.precios2027=1; ch=true; } }));
     // v196: la Vacuna pasa a MEDICINA GENERAL
     if(!localStorage.getItem('odeika_srv_vac_v196')){
       const mgD=cat.find(x=>x.depto==='MEDICINA GENERAL');
